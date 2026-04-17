@@ -1,0 +1,18 @@
+services:
+  lab:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: covidence-rag:dev
+    container_name: covidence-rag-lab
+    ports:
+      - "8888:8888"
+    volumes:
+      - ../:/workspace
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://192.168.17.42:8080}
+      LLM_MODEL: ${LLM_MODEL:-unsloth/Qwen3.5-9B-GGUF:Q4_K_M}
+      PYTHONPATH: /workspace/src
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

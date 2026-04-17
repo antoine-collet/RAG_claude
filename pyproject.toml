@@ -1,0 +1,33 @@
+[project]
+name = "covidence-rag"
+version = "0.1.0"
+description = "PICO extraction prototype on EBM-NLP with a local Qwen LLM"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "tqdm>=4.66",
+    "python-dotenv>=1.0",
+    "datasets>=2.19",
+    "jupyterlab>=4.2",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/covidence"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
